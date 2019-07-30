@@ -324,10 +324,10 @@ $(function(){
     // initialize text Typer Only in Modern browsers
     if (animation) {
 
-      var text = $('#home .typer-title'),
-          textOne = "i'm a software engineer",
-          textTwo = "let's work together",
-          textThree = "i can create awesome stuff";
+      var text = $('#typer-text'),
+          textOne = " Inventing",
+          textTwo = " Improving",
+          textThree = " Creating";
 
           if (!!$.prototype.typer) {
             text.typer([textOne,textTwo,textThree]);
