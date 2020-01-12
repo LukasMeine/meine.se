@@ -327,8 +327,9 @@ $(function(){
     if (animation) {
 	    
 	    new Typewriter('#typer-text', {
-  strings: ['Hello', 'World'],
+  strings: ['inventing', 'improving', 'creating'],
   autoStart: true,
+		    loop: true
 });
 
  
