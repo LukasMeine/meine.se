@@ -320,18 +320,18 @@ $(function(){
 /*------------------------------------------
   Javascript for initialize text Typer
 --------------------------------------------*/
+	
+	
 
     // initialize text Typer Only in Modern browsers
     if (animation) {
+	    
+	    new Typewriter('#typer-text', {
+  strings: ['Hello', 'World'],
+  autoStart: true,
+});
 
-      var text = $('#typer-text'),
-          textOne = " Inventing",
-          textTwo = " Improving",
-          textThree = " Creating";
-
-          if (!!$.prototype.typer) {
-            text.typer([textOne,textTwo,textThree]);
-          }
+ 
     }
 
 
