@@ -300,7 +300,7 @@ Home
 	min-height: 550px;
 	background-image: url('/img/citybg.jpg');
 	background-repeat: no-repeat;
-	background-position: center;
+	background-position: center !important;
 	-webkit-background-size: cover;
 	-moz-background-size: cover;
 	-ms-background-size: cover;
