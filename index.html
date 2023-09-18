@@ -7,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 
+
+    
     <!-- SITE TITLE -->
     <title>Lucas Meine</title>
     <meta name="description" content="Lucas Meine Personal Website">
@@ -30,12 +32,10 @@
     <link href="https://fonts.googleapis.com/css?family=Lato:400,400i,700,700i" rel="stylesheet">
 
     <!-- Favicon -->
-    <link rel="icon" href="img/favicon.ico">
-
-    <!-- Touch Icons - iOS and Android 2.1+ -->
-    <link rel="apple-touch-icon" href="img/apple-favicon.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-ipad.png" />
-    <link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-iphone4.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -104,26 +104,30 @@
     </header>
     <!-- END MAIN NAVIGATION BAR -->
 
-    <!-- HOME -->
-    <section id="home" class="home-1 parallax one-page-section">
-      <div class="page-table">
-        <div class="table-cell text-center">
-          <div class="avatar-hero">
-            <img src="/img/lucas.jpg" alt="avatar-hero">
-          </div>
-          <h1>Hi, I'm Lucas Meine</h1>
+<!-- HOME -->
+<section id="home" class="home-1 parallax one-page-section" style="position: relative;">
+  <video style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;" preload="auto" autoplay loop muted="muted" volume="0"> 
+      <source src="output.mp4" type="video/mp4"> 
+  </video>
 
-          <h2 class="typer-title"><p style="display:inline;" class="typer-title">Always</p> <div style="display:inline;" class="typer-title" id="typer-text"> </div> </h2>
+  <div class="page-table" style="position: relative; z-index: 1;">
+      <div class="table-cell text-center">
+        <img src="img/Prancheta_6.png" alt="Lucas Meine" style="width: 50%; display: block; margin: 0 auto;">
+          <h2 class="typer-title">
+              <p style="display:inline;" class="typer-title">Always</p>
+              <div style="display:inline;" class="typer-title" id="typer-text"></div>
+          </h2>
           <a href="#about" class="scroll home-s-btn hor-center"><span class="dot center"></span></a>
-        </div>
       </div>
-    </section>
-    <!-- END HOME -->
+  </div>
+</section>
+<!-- END HOME -->
+
 
     <!-- ABOUT -->
     <section id="about" class="section one-page-section">
       <div class="container">
-        <div class="row">
+        <div class="row" style="display: flex; align-items: stretch;">
 
           <div class="col-xs-12 col-md-6">
             <div class="about-content">
@@ -173,52 +177,40 @@
                   </a>
                 </li>
               </ul>
-
+              
             </div>
           </div>
 
-          <div class="col-xs-12 col-md-6 skills-section">
+          <div class="col-xs-12 col-md-6 skills-section" style="height: 450px; overflow: hidden;">
 
-            <div class="progress-bar-linear">
-              <p class="progress-bar-text">SOFTWARE ENGINEERING AND BACK END DEVELOPMENT</p>
-              <div class="progress-cont">
-                <span class="main-color progress-bar-text">98%</span>
-              </div>
-              <div class="progress-bar-skills">
-                <div class="progress-bar-line main-color-bg" data-percent="98"></div>
-              </div>
-            </div>
-            <div class="progress-bar-linear">
-              <p class="progress-bar-text">FRONT END DEVELOPMENT</p>
-              <div class="progress-cont">
-                <span class="main-color progress-bar-text">92%</span>
-              </div>
-              <div class="progress-bar-skills">
-                <div class="progress-bar-line main-color-bg" data-percent="92"></div>
-              </div>
-            </div>
-            <div class="progress-bar-linear">
-              <p class="progress-bar-text">DEVOPS AND INFRASTRUCTURE</p>
-              <div class="progress-cont">
-                <span class="main-color progress-bar-text">90%</span>
-              </div>
-              <div class="progress-bar-skills">
-                <div class="progress-bar-line main-color-bg" data-percent="90"></div>
-              </div>
-            </div>
-            <div class="progress-bar-linear">
-              <p class="progress-bar-text">PROJECT MANAGEMENT</p>
-              <div class="progress-cont">
-                <span class="main-color progress-bar-text">85%</span>
-              </div>
-              <div class="progress-bar-skills">
-                <div class="progress-bar-line main-color-bg" data-percent="85"></div>
-              </div>
-            </div>
+            <img src="img/lucas-happy.jpg" alt="Lucas Meine" 
+             style="width: 70%; height: 75%; object-fit: cover; 
+                    object-position: center 42%; 
+                    border-radius: 15px; 
+                    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+                    border: 2px solid #e0e0e0;">
 
           </div>
 
         </div>
+        <div class="row">
+          <div class="col-sm-12">
+              <hr style="border-top: 2px solid #e0e0e0; margin: 30px 0;"> <!-- This is the line divider -->
+              <p style="text-align: center; margin-bottom: 20px;">
+                I am very approachable and active online. I usually contribute to open source on 
+                <a href="https://github.com/LukasMeine" target="_blank" style="font-weight: bold; color: #333333;">GitHub</a>, 
+                answer questions on 
+                <a href="https://stackoverflow.com/users/3037662/lucas-meine" target="_blank" style="font-weight: bold; color: #333333;">StackOverflow</a>, 
+                and create content on 
+                <a href="https://www.youtube.com/@lucas_meine" target="_blank" style="font-weight: bold; color: #333333;">YouTube</a>. 
+                If I have helped you somehow and you want to show some love back, feel free to buy me a coffee :)
+            </p>
+            
+              <div style="text-align: center;">
+                <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="lucasmeine" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+              </div>
+          </div>
+      </div>
         <!-- End Row -->
       </div>
       <!-- End Container -->
@@ -506,7 +498,7 @@
     <section id="contact" class="section one-page-section">
       <div class="container">
         <div class="section-title">
-          <h2>contact me</h2>
+          <h2>I'm always up for a coffee, hit me up ☕</h2>
         </div>
 
         <div class="row">
@@ -518,7 +510,7 @@
                 </div>
                 <div class="c-text">
                   <h5>PHONE</h5>
-                  <h6>+46-073-533-5742</h6>
+                  <h6>+46 076 314 7678</h6>
                 </div>
               </div>
             </div>
@@ -546,6 +538,7 @@
             </div>
           </div>
         </div>
+        
         <!-- end row -->
 
 <!--        <div class="row">
@@ -600,7 +593,7 @@
                 </a>
               </li>
               <li>
-                <a href="https://www.instagram.com/lukas_meine/" class="effect" target="_blank">
+                <a href="https://www.instagram.com/lucasmeine/" class="effect" target="_blank">
                   <i class="fa fa-instagram"></i>
                 </a>
               </li>
