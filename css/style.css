@@ -298,7 +298,7 @@ Home
 	position: relative;
 	height: 100%;
 	min-height: 550px;
-	background-image: url('/img/citybg.jpg');
+	background-color: ;
 	background-repeat: no-repeat;
 	background-position: center !important;
 	-webkit-background-size: cover;
@@ -370,6 +370,40 @@ Home
 	margin-bottom: 20px;
 	font-size: 14px; /* Adjust as needed */
 	line-height: 1.5; /* Adjust as needed */
+	
+}
+
+/* Hide the line breaks for larger screens */
+.approachable-text span::after {
+    content: "";
+    display: none;
+}
+
+/* By default, show only the combined text and hide the split version */
+.default-text {
+    display: block;
+}
+.mobile-text {
+    display: none;
+}
+
+/* On smaller screens, hide the combined text and show the split version */
+@media (max-width: 768px) {
+    .default-text {
+        display: none;
+    }
+    .mobile-text {
+        display: block;
+    }
+}
+
+/* Show two line breaks for smaller screens */
+@media (max-width: 768px) {
+    .approachable-text span::after {
+        content: "\A\A";
+        white-space: pre;
+        display: block;
+    }
 }
 
 /* Adjustments for larger screens */
