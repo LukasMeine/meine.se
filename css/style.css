@@ -364,6 +364,22 @@ Home
 	z-index: 3;
 }
 
+   /* Mobile-first approach: Default styles for mobile and then media queries for larger screens */
+   .approachable-text {
+	text-align: center; 
+	margin-bottom: 20px;
+	font-size: 14px; /* Adjust as needed */
+	line-height: 1.5; /* Adjust as needed */
+}
+
+/* Adjustments for larger screens */
+@media (min-width: 768px) { /* This is the typical breakpoint for tablets and above */
+	.approachable-text {
+		font-size: 16px; /* Default size for larger screens */
+		line-height: 1.6; /* Adjust as needed */
+	}
+}
+
 .avatar-hero img {
 	width: 130px;
 	margin: 0 auto;
@@ -396,6 +412,21 @@ Home
 	-moz-border-radius: 14px;
 	border-radius: 14px;
 }
+
+    /* Style for larger devices */
+    @media (min-width: 768px) {
+        .skills-section img {
+            width: 70%;
+        }
+    }
+    
+    /* Style specifically for mobile devices */
+    @media (max-width: 767px) {
+        .skills-section img {
+            width: 100%;
+        }
+    }
+
 .home-s-btn .dot {
 	display: block;
 	height: 6px;

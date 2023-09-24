@@ -106,9 +106,15 @@
 
 <!-- HOME -->
 <section id="home" class="home-1 parallax one-page-section" style="position: relative;">
-  <video style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;" preload="auto" autoplay loop muted="muted" volume="0"> 
-      <source src="output.mp4" type="video/mp4"> 
-  </video>
+  <video 
+  style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;" 
+  preload="auto" 
+  autoplay 
+  loop 
+  muted 
+  playsinline>
+  <source src="output.mp4" type="video/mp4"> 
+</video>
 
   <div class="page-table" style="position: relative; z-index: 1;">
       <div class="table-cell text-center">
@@ -129,74 +135,70 @@
       <div class="container">
         <div class="row" style="display: flex; align-items: stretch;">
 
-          <div class="col-xs-12 col-md-6">
-            <div class="about-content">
-              <h2>Hi There! I'm Lucas Meine</h2>
-              <p>I am a seasoned software engineer based in Gothenburg, Sweden. I think that technology is supposed to make people's lives better and I am always studying to improve my knowledge, to overcome new challenges and to do my best in every creation.</p>
-
-              <div class="row">
-                <div class="col-sm-6">
-                  <ul>
-                    <li><span><i class="fa fa-envelope"></i> Email : </span>hello@lucasmeine.com</li>
-                    
-                  </ul>
+          <div class="container-fluid">
+            <div class="row">
+                <div class="col-xs-12 col-md-6">
+                    <div class="about-content">
+                        <h2>Hi There! I'm Lucas Meine</h2>
+                        <p>I am a seasoned software engineer based in Gothenburg, Sweden. I think that technology is supposed to make people's lives better and I am always studying to improve my knowledge, to overcome new challenges and to do my best in every creation.</p>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <ul>
+                                    <li><span><i class="fa fa-envelope"></i> Email : </span>hello@lucasmeine.com</li>
+                                </ul>
+                            </div>
+                            <div class="col-xs-6">
+                                <ul>
+                                    <li><span><i class="fa fa-map-marker"></i> Location : </span>Gothenburg, Sweden.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <ul class="social-list">
+                            <li>
+                                <a href="https://stackoverflow.com/users/3037662/lukas-meine" target="_blank" class="effect">
+                                    <i class="fa fa-stack-overflow"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/LukasMeine" target="_blank" class="effect">
+                                    <i class="fa fa-github"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/lucasmeine/" class="effect" target="_blank">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/lukas_meine/" class="effect" target="_blank">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/@lucas_meine" class="effect" target="_blank">
+                                    <i class="fa fa-youtube"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="col-sm-6">
-                  <ul>
-                    <li><span><i class="fa fa-map-marker"></i> Location : </span>Gothenburg, Sweden.</li>
-                  </ul>
-                </div>
+                <div class="col-xs-12 col-md-6 skills-section">
+                  <img src="img/lucas-happy.jpg" alt="Lucas Meine" 
+                       style="height: auto; object-fit: cover; 
+                              object-position: center 42%; 
+                              border-radius: 15px; 
+                              box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+                              border: 2px solid #e0e0e0;">
               </div>
-
-              <ul class="social-list">
-
-
-                <li>
-                  <a href="https://stackoverflow.com/users/3037662/lukas-meine" target="_blank" class="effect">
-                    <i class="fa fa-stack-overflow"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://github.com/LukasMeine" target="_blank" class="effect">
-                    <i class="fa fa-github"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.linkedin.com/in/lucasmeine/" class="effect" target="_blank">
-                    <i class="fa fa-linkedin"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.instagram.com/lukas_meine/" class="effect" target="_blank">
-                    <i class="fa fa-instagram"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.youtube.com/@lucas_meine" class="effect" target="_blank">
-                    <i class="fa fa-youtube"></i>
-                  </a>
-                </li>
-              </ul>
-              
             </div>
-          </div>
-
-          <div class="col-xs-12 col-md-6 skills-section" style="height: 450px; overflow: hidden;">
-
-            <img src="img/lucas-happy.jpg" alt="Lucas Meine" 
-             style="width: 70%; height: 75%; object-fit: cover; 
-                    object-position: center 42%; 
-                    border-radius: 15px; 
-                    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
-                    border: 2px solid #e0e0e0;">
-
-          </div>
+        </div>
+        
 
         </div>
         <div class="row">
           <div class="col-sm-12">
-              <hr style="border-top: 2px solid #e0e0e0; margin: 30px 0;"> <!-- This is the line divider -->
-              <p style="text-align: center; margin-bottom: 20px;">
+            <hr style="border-top: 2px solid #e0e0e0; margin: 30px 0;"> <!-- This is the line divider -->
+            <p class="approachable-text">
                 I am very approachable and active online. I usually contribute to open source on 
                 <a href="https://github.com/LukasMeine" target="_blank" style="font-weight: bold; color: #333333;">GitHub</a>, 
                 answer questions on 
@@ -206,11 +208,10 @@
                 If I have helped you somehow and you want to show some love back, feel free to buy me a coffee :)
             </p>
             
-              <div style="text-align: center;">
-                <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="lucasmeine" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
-              </div>
-          </div>
-      </div>
+            <div style="text-align: center;">
+                <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="lucasmeine" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
+            </div>
+        </div>
         <!-- End Row -->
       </div>
       <!-- End Container -->
