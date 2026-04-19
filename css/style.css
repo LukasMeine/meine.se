@@ -418,7 +418,7 @@ Home
 
 /* Mobile-first approach: Default styles for mobile and then media queries for larger screens */
 .approachable-text {
-	text-align: center;
+	text-align: left;
 	margin-bottom: 20px;
 	font-size: 14px;
 	/* Adjust as needed */
@@ -1326,7 +1326,7 @@ keyframes animation
 	height: 40px;
 	border: 2px solid #efefef;
 	border-radius: 14px;
-	z-index: 9999999;
+	z-index: 2;
 }
 
 .home-s-btn .dot {
@@ -1432,6 +1432,7 @@ keyframes animation
 	margin: 0 auto;
 	padding: 48px 24px;
 	box-sizing: border-box;
+	padding-bottom: 0px;
 }
 
 #about .lucas-about-main {
@@ -1511,7 +1512,7 @@ keyframes animation
 }
 
 #about .lucas-bmc-wrap {
-	text-align: center;
+	text-align: left;
 	margin-top: 24px;
 }
 
@@ -1573,6 +1574,7 @@ keyframes animation
 @media (max-width: 767px) {
 	#about .lucas-about-shell {
 		padding: 32px 18px;
+		padding-bottom: 0px;
 	}
 
 	#about .default-text {
@@ -1650,6 +1652,7 @@ keyframes animation
 	margin: 0 auto;
 	padding: 48px 24px;
 	box-sizing: border-box;
+	padding-bottom: 0px;
 }
 
 #about .lucas-about-main {
@@ -1728,10 +1731,6 @@ keyframes animation
 	display: none;
 }
 
-#about .lucas-bmc-wrap {
-	text-align: center;
-	margin-top: 24px;
-}
 
 #about .lucas-bmc-btn {
 	display: inline-flex;
@@ -1791,6 +1790,7 @@ keyframes animation
 @media (max-width: 767px) {
 	#about .lucas-about-shell {
 		padding: 32px 18px;
+		padding-bottom: 0px;
 	}
 
 	#about .default-text {
