@@ -2304,7 +2304,7 @@ keyframes animation
 
 @media (min-width: 768px) {
 	.kg-gallery-row1 .kg-gallery-image {
-		display: inline-block;
+		display: inline-flex;
 		margin: 0 auto;
 		width: 370px;
 		height: 580px;
@@ -2313,7 +2313,7 @@ keyframes animation
 
 @media (max-width: 767px) {
 	.kg-gallery-row1 .kg-gallery-image {
-		display: inline-block;
+		display: inline-flex;
 		margin: 0 auto;
 		width: 49%;
 		height: 236px;
@@ -2322,7 +2322,7 @@ keyframes animation
 
 @media (min-width: 768px) {
 	.kg-gallery-row2 .kg-gallery-image {
-		display: inline-block;
+		display: inline-flex;
     	margin: 0;
 		width: 30%;
 		height: 240px;
@@ -2331,7 +2331,7 @@ keyframes animation
 
 @media (max-width: 767px) {
 	.kg-gallery-row2 .kg-gallery-image {
-		display: inline-block;
+		display: inline-flex;
     	margin: 0;
 		width: 32%;
 		height: 120px;
