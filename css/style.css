@@ -416,6 +416,15 @@ Home
 	z-index: 3;
 }
 
+ul li::marker {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+    text-indent: 0px !important;
+    text-align: start !important;
+    text-align-last: auto !important;
+}
+
 /* Mobile-first approach: Default styles for mobile and then media queries for larger screens */
 .approachable-text {
 	text-align: left;
@@ -1503,6 +1512,11 @@ keyframes animation
 	margin: 30px 0;
 }
 
+.lucas-divider {
+	border-top: 2px solid #e0e0e0;
+	margin: 30px 0;
+}
+
 #about .approachable-text {
 	margin: 0;
 }
@@ -2115,4 +2129,175 @@ keyframes animation
 
 :root {
 	--ghost-accent-color: #343a40;
+}
+
+/* ===== OUTLINE: FULL SAUCE MODE ===== */
+
+.outline {
+  position: relative;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px 26px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* subtle glow accent */
+.outline::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(52,58,64,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== TITLE ===== */
+.outline-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* icon */
+.outline-title::before {
+  content: "≡";
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+/* ===== LIST RESET ===== */
+.outline ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===== VERTICAL LINE ===== */
+.outline > ul {
+  position: relative;
+  padding-left: 20px;
+}
+
+.outline > ul::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, #e5e7eb, transparent);
+}
+
+/* ===== TOP LEVEL ITEMS ===== */
+.outline > ul > li {
+  position: relative;
+  margin: 12px 0;
+  padding-left: 12px;
+}
+
+/* nodes */
+.outline > ul > li::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+/* hover node */
+.outline > ul > li:hover::before {
+  background: #2563eb;
+  transform: scale(1.4);
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+}
+
+/* ===== LINKS ===== */
+.outline a {
+  text-decoration: none;
+  color: #111827;
+  font-weight: 500;
+  display: inline-block;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+/* underline animation */
+.outline a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: #2563eb;
+  transition: width 0.25s ease;
+}
+
+/* hover link */
+.outline a:hover {
+  color: #2563eb;
+  transform: translateX(4px);
+}
+
+.outline a:hover::after {
+  width: 100%;
+}
+
+/* ===== NESTED LIST ===== */
+.outline ul ul {
+  margin-top: 6px;
+  padding-left: 16px;
+}
+
+/* nested items */
+.outline ul ul li {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+  position: relative;
+}
+
+/* nested bullets */
+.outline ul ul li::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  background: #9ca3af;
+  border-radius: 50%;
+}
+
+/* ===== ACTIVE SECTION (optional if you add .active class via JS) ===== */
+.outline a.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ===== HOVER BACKGROUND STRIP (extra sauce) ===== */
+.outline li {
+  border-radius: 6px;
+  padding-right: 6px;
+}
+
+.outline li:hover {
+  background: rgba(37,99,235,0.04);
+}
+
+/* ===== SMOOTH FEEL ===== */
+.outline,
+.outline * {
+  will-change: transform;
 }
