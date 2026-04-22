@@ -2301,3 +2301,9 @@ keyframes animation
 .outline * {
   will-change: transform;
 }
+
+@media (min-width: 768px) {
+	.kg-gallery-row {
+		width: 754px;
+	}
+}
