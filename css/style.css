@@ -2337,3 +2337,94 @@ keyframes animation
 		height: 120px;
 	}
 }
+
+.readable-proof-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #000;
+  -webkit-overflow-scrolling: touch;
+}
+
+.readable-proof-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mobile: force readable width */
+@media (max-width: 768px) {
+  .readable-proof-scroll img {
+    width: 900px;
+    max-width: none;
+  }
+}
+
+.lucas-testimonials {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.lucas-testimonial-card {
+  position: relative;
+  padding: 24px 26px;
+  border: 1px solid rgba(52, 58, 64, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(52, 58, 64, 0.035), rgba(255, 255, 255, 0)),
+    #fff;
+  box-shadow: 0 18px 45px rgba(52, 58, 64, 0.08);
+}
+
+.lucas-testimonial-card::before {
+  content: "“";
+  position: absolute;
+  top: 8px;
+  right: 22px;
+  font-size: 70px;
+  line-height: 1;
+  color: rgba(52, 58, 64, 0.12);
+  font-family: Georgia, serif;
+}
+
+.lucas-testimonial-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #343a40;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.lucas-testimonial-author {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(52, 58, 64, 0.1);
+}
+
+.lucas-testimonial-author strong {
+  display: block;
+  color: #111;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.lucas-testimonial-author span {
+  display: block;
+  margin-top: 4px;
+  color: rgba(52, 58, 64, 0.68);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .lucas-testimonial-card {
+    padding: 22px 20px;
+    border-radius: 16px;
+  }
+
+  .lucas-testimonial-card::before {
+    font-size: 58px;
+    right: 18px;
+  }
+}
