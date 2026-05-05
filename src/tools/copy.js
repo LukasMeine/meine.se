@@ -4,7 +4,7 @@ const path = require("path");
 const projectRoot = path.resolve(__dirname, "..");
 
 const publicDir = path.join(projectRoot, "public");
-const distDir = path.resolve(projectRoot, "..", "dist");
+const outputDir = path.resolve(projectRoot, "..");
 
 const assetsDir = path.join(publicDir, "assets");
 const componentsDir = path.join(publicDir, "components");
@@ -21,22 +21,73 @@ function ensureDir(dirPath) {
 }
 
 /**
- * Cleans everything INSIDE a directory, without deleting the directory itself.
+ * Deletes only the generated output targets.
+ *
+ * IMPORTANT:
+ * Since outputDir points to "../", this must NOT delete everything inside it.
  */
-function cleanDirectoryContents(dirPath) {
-  ensureDir(dirPath);
+function cleanOutputTargets() {
+  ensureDir(outputDir);
 
-  const entries = fs.readdirSync(dirPath);
+  const foldersToClean = [
+    "css",
+    "fonts",
+    "img",
+    "js",
+    "metadata",
+    "posts",
+    "share",
+  ];
+
+  const filesToClean = ["CNAME"];
+
+  for (const folder of foldersToClean) {
+    const folderPath = path.join(outputDir, folder);
+
+    if (fs.existsSync(folderPath)) {
+      console.log(`Cleaning generated folder: ${folderPath}`);
+
+      fs.rmSync(folderPath, {
+        recursive: true,
+        force: true,
+        maxRetries: 5,
+        retryDelay: 200,
+      });
+    }
+  }
+
+  for (const file of filesToClean) {
+    const filePath = path.join(outputDir, file);
+
+    if (fs.existsSync(filePath)) {
+      console.log(`Cleaning generated file: ${filePath}`);
+
+      fs.rmSync(filePath, {
+        force: true,
+        maxRetries: 5,
+        retryDelay: 200,
+      });
+    }
+  }
+
+  const entries = fs.readdirSync(outputDir);
 
   for (const entry of entries) {
-    const entryPath = path.join(dirPath, entry);
+    const entryPath = path.join(outputDir, entry);
 
-    fs.rmSync(entryPath, {
-      recursive: true,
-      force: true,
-      maxRetries: 5,
-      retryDelay: 200,
-    });
+    if (!fs.statSync(entryPath).isFile()) {
+      continue;
+    }
+
+    if (path.extname(entry).toLowerCase() === ".html") {
+      console.log(`Cleaning generated root HTML file: ${entryPath}`);
+
+      fs.rmSync(entryPath, {
+        force: true,
+        maxRetries: 5,
+        retryDelay: 200,
+      });
+    }
   }
 }
 
@@ -83,16 +134,15 @@ function getComponentHtml(componentName) {
   const componentPath = path.join(componentsDir, `${componentName}.html`);
 
   if (!fs.existsSync(componentPath)) {
-    console.warn(
-      `Custom component tag found, but no corresponding component exists: <${componentName}Component></${componentName}Component>`
-    );
-
-    return "";
+    return null;
   }
 
   return fs.readFileSync(componentPath, "utf8");
 }
 
+/**
+ * Gets the line number for a match index.
+ */
 function getLineNumberFromIndex(content, index) {
   return content.slice(0, index).split(/\r\n|\r|\n/).length;
 }
@@ -118,7 +168,7 @@ function replaceComponents(htmlContent, sourceFilePath) {
 
       const componentHtml = getComponentHtml(componentName);
 
-      if (!componentHtml) {
+      if (componentHtml === null) {
         console.warn(
           `Component "${componentName}" was found in ${sourceFileName} at line ${lineNumber}, but no corresponding component file exists. Replacing with empty string.`
         );
@@ -190,25 +240,25 @@ function copyDirectoryWithHtmlProcessing(srcDir, destDir) {
 }
 
 /**
- * Copies public/assets/css   -> ../dist/css
- * Copies public/assets/fonts -> ../dist/fonts
- * Copies public/assets/img   -> ../dist/img
- * Copies public/assets/js    -> ../dist/js
+ * Copies public/assets/css   -> ../css
+ * Copies public/assets/fonts -> ../fonts
+ * Copies public/assets/img   -> ../img
+ * Copies public/assets/js    -> ../js
  */
 function copyAssets() {
   for (const folder of assetFolders) {
     const src = path.join(assetsDir, folder);
-    const dest = path.join(distDir, folder);
+    const dest = path.join(outputDir, folder);
 
     copyRecursive(src, dest);
   }
 }
 
 /**
- * Copies public/metadata/* -> ../dist/metadata/*
+ * Copies public/metadata/* -> ../metadata/*
  *
  * Exception:
- * public/metadata/CNAME -> ../dist/CNAME
+ * public/metadata/CNAME -> ../CNAME
  */
 function copyMetadata() {
   if (!fs.existsSync(metadataDir)) {
@@ -216,7 +266,7 @@ function copyMetadata() {
     return;
   }
 
-  ensureDir(path.join(distDir, "metadata"));
+  ensureDir(path.join(outputDir, "metadata"));
 
   const entries = fs.readdirSync(metadataDir);
 
@@ -224,12 +274,12 @@ function copyMetadata() {
     const srcPath = path.join(metadataDir, entry);
 
     if (entry === "CNAME") {
-      const destPath = path.join(distDir, "CNAME");
+      const destPath = path.join(outputDir, "CNAME");
       copyFileWithHtmlProcessing(srcPath, destPath);
       continue;
     }
 
-    const destPath = path.join(distDir, "metadata", entry);
+    const destPath = path.join(outputDir, "metadata", entry);
     const stat = fs.statSync(srcPath);
 
     if (stat.isDirectory()) {
@@ -241,17 +291,17 @@ function copyMetadata() {
 }
 
 /**
- * Copies public/share -> ../dist/share
+ * Copies public/share -> ../share
  */
 function copyShare() {
   const src = path.join(publicDir, "share");
-  const dest = path.join(distDir, "share");
+  const dest = path.join(outputDir, "share");
 
   copyDirectoryWithHtmlProcessing(src, dest);
 }
 
 /**
- * Copies root-level HTML files from public/*.html -> ../dist/*.html
+ * Copies root-level HTML files from public/*.html -> ../*.html
  */
 function copyRootPublicHtmlFiles() {
   const entries = fs.readdirSync(publicDir);
@@ -267,7 +317,7 @@ function copyRootPublicHtmlFiles() {
       continue;
     }
 
-    const destPath = path.join(distDir, entry);
+    const destPath = path.join(outputDir, entry);
     copyHtmlWithComponents(srcPath, destPath);
   }
 }
@@ -276,9 +326,9 @@ function copyRootPublicHtmlFiles() {
  * Copies contents of public/pages without copying the pages folder itself.
  *
  * Examples:
- * public/pages/index.html        -> ../dist/index.html
- * public/pages/about.html        -> ../dist/about.html
- * public/pages/posts/post.html   -> ../dist/posts/post.html
+ * public/pages/index.html        -> ../index.html
+ * public/pages/about.html        -> ../about.html
+ * public/pages/posts/post.html   -> ../posts/post.html
  *
  * HTML files get component replacement.
  */
@@ -292,7 +342,7 @@ function copyPagesContents() {
 
   for (const entry of entries) {
     const srcPath = path.join(pagesDir, entry);
-    const destPath = path.join(distDir, entry);
+    const destPath = path.join(outputDir, entry);
 
     const stat = fs.statSync(srcPath);
 
@@ -305,7 +355,7 @@ function copyPagesContents() {
 }
 
 function main() {
-  cleanDirectoryContents(distDir);
+  cleanOutputTargets();
 
   copyAssets();
   copyMetadata();
@@ -314,7 +364,7 @@ function main() {
   copyRootPublicHtmlFiles();
   copyPagesContents();
 
-  console.log(`Cleaned contents and copied public files to: ${distDir}`);
+  console.log(`Cleaned generated files and copied public files to: ${outputDir}`);
 }
 
 main();
