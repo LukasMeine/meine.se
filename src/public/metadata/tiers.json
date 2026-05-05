@@ -1,0 +1,45 @@
+{
+    "tiers": [
+        {
+            "id": "69e0188d85f3b700083a5357",
+            "name": "Free",
+            "description": null,
+            "slug": "free",
+            "active": true,
+            "type": "free",
+            "welcome_page_url": null,
+            "created_at": "2026-04-15T23:00:29.000Z",
+            "updated_at": "2026-04-15T23:00:29.000Z",
+            "visibility": "public",
+            "benefits": [],
+            "trial_days": 0
+        },
+        {
+            "id": "69e0188d85f3b700083a5358",
+            "name": "aaaaaaaaaaa",
+            "description": null,
+            "slug": "default-product",
+            "active": true,
+            "type": "paid",
+            "welcome_page_url": null,
+            "created_at": "2026-04-15T23:00:29.000Z",
+            "updated_at": "2026-04-16T03:52:56.000Z",
+            "visibility": "public",
+            "benefits": [],
+            "currency": "USD",
+            "monthly_price": 500,
+            "yearly_price": 5000,
+            "trial_days": 0
+        }
+    ],
+    "meta": {
+        "pagination": {
+            "page": 1,
+            "pages": 1,
+            "limit": 2,
+            "total": 2,
+            "prev": null,
+            "next": null
+        }
+    }
+}
